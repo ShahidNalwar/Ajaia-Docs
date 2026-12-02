@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ApiError, documentAccess } from "@/lib/api";
 import { DocumentEditor } from "@/components/editor/document-editor";
 import type { DocumentRecord } from "@/lib/types";
+import { ShareDialog } from "@/components/share-dialog";
 
 export const metadata: Metadata = { title: "Document" };
 
@@ -13,5 +14,5 @@ export default async function DocumentPage({ params }: { params: Promise<{ id: s
     throw error;
   });
   const { data: owner } = await access.supabase.from("profiles").select("display_name").eq("id", access.document.owner_id).maybeSingle();
-  return <DocumentEditor document={access.document as DocumentRecord} role={access.role!} ownerName={owner?.display_name || "A collaborator"} />;
+  return <DocumentEditor document={access.document as DocumentRecord} role={access.role!} ownerName={owner?.display_name || "A collaborator"} shareAction={access.role === "owner" ? <ShareDialog documentId={id} /> : undefined} />;
 }
