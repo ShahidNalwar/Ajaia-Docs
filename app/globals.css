@@ -25,4 +25,8 @@ input, select { outline-color: #0f766e; }
 .prose-editor code { font-family: monospace; background: #f1f3ef; padding: 2px 4px; border-radius: 3px; }
 .prose-editor hr { border-color: #e7e5e4; margin: 1.5em 0; }
 .prose-editor p.is-editor-empty:first-child::before { color: #a8aaa4; content: attr(data-placeholder); float: left; height: 0; pointer-events: none; }
+.toolbar-button { display: inline-flex; height: 32px; width: 32px; align-items: center; justify-content: center; border-radius: 6px; color: #6b726c; cursor: pointer; }
+.toolbar-button:hover { background: #f0f2ed; }
+.toolbar-button:focus-visible { outline: 2px solid #0f766e; }
+.toolbar-button:disabled { opacity: .35; cursor: default; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
