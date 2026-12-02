@@ -4,10 +4,10 @@ import mammoth from "mammoth";
 import { marked } from "marked";
 import type { JSONContent } from "@tiptap/react";
 import { documentExtensions } from "@/lib/editor-extensions";
-import { importFileSchema, titleFromFilename } from "./validation";
+import { ImportError, importFileSchema, titleFromFilename } from "./validation";
 import { contentValidationError } from "@/lib/content";
 
-export class ImportError extends Error {}
+export { ImportError } from "./validation";
 
 export function sanitizeImportedHtml(html: string): string {
   return DOMPurify.sanitize(html, {

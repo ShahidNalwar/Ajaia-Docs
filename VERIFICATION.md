@@ -41,8 +41,15 @@
 - Git remote configured as `https://github.com/ShahidNalwar/Ajaia-Docs.git`.
 
 ## External delivery / not yet verified
-- Production deployment URL and CI run are not yet confirmed.
-- Fresh incognito cross-account reviewer flow not yet confirmed.
+- Live URL: https://ajaia-docs-black-two.vercel.app/
+- Live health returns 200; anonymous access reaches login without Vercel auth.
+- Live browser: Alice login, create/rename/bold shortcut/save/refresh, owner email
+  sharing to Bob, signout, Bob login, Shared with me, read-only content/title
+  and shared-owner banner passed. The temporary document and shares were removed.
+- Live API: RLS/permission checks passed; imports returned a framework HTML 500
+  before the handler. DOM wrapper compatibility fix and lazy initialization
+  are in progress; all-format live retest is required before final submission.
+- Hosted CI run and literal incognito-window check remain unconfirmed.
 - Video URL awaits the author's recording.
 - Public signup with a real email address was not tested: Supabase rejected the
   reserved synthetic `.demo` and `example.com` addresses used for the check.

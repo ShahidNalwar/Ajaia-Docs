@@ -3,8 +3,7 @@
 ## Access
 
 - Source: <https://github.com/ShahidNalwar/Ajaia-Docs>
-- **Live URL: NOT YET VERIFIED.** Preferred project hostname is
-  `https://ajaia-docs.vercel.app`; do not treat this as a confirmed deployment.
+- Live URL: <https://ajaia-docs-black-two.vercel.app/>
 - Video: see `WALKTHROUGH_VIDEO.txt` (author recording pending).
 - Demo accounts: `alice@ajaia.demo`, `bob@ajaia.demo`, `carol@ajaia.demo`.
 - Default demo password for all three: **`AjaiaDemo2026!`**.
@@ -36,8 +35,9 @@ quality/health workflows and a repeatable RLS/API verification script.
 
 **Implementation is not the same as end-to-end verification.** Local results
 and remaining checks are in `VERIFICATION.md`. Local Supabase/RLS/API and
-cross-account browser flows pass. Deployed browser behavior, green hosted CI,
-and the video must be completed before this
+cross-account browser flows pass. Live auth, editor persistence, and sharing
+pass. Live import is being repaired after a serverless initialization failure;
+its retest, green hosted CI, and the video must be completed before this
 is a final ready-to-review submission.
 
 ## Intentionally incomplete
@@ -126,6 +126,7 @@ package-lock.json
 package.json
 postcss.config.mjs
 scripts/seed.ts
+scripts/verify-bundle.ts
 scripts/verify-access.ts
 styles.d.ts
 supabase/migrations/001_init.sql

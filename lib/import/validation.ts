@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+export class ImportError extends Error {}
+
 export const MAX_IMPORT_BYTES = 2 * 1024 * 1024;
 export const IMPORT_ACCEPT = ".txt,.md,.docx";
 export const importFileSchema = z.object({

@@ -5,6 +5,8 @@ AI-Native Full Stack Developer assessment. Write rich text, import an existing
 file, and share a document with an existing account as an editor or viewer.
 No paid services are required.
 
+Live app: <https://ajaia-docs-black-two.vercel.app/>
+
 ## Features
 
 - Email/password signup and login; one-click Alice/Bob/Carol demo logins.
@@ -104,12 +106,15 @@ npm run lint
 npm run typecheck
 npm test
 npm run build
+npm run verify:bundle
 ```
 
 Tests cover all permission roles, ownership-field rejection, bounded rich-text
 validation, real DOCX conversion, Markdown headings/lists/marks, plain-text
 escaping, sanitization, incorrect types, oversize files, empty input, and corrupt
 DOCX files.
+The bundle check loads the import route and sanitizer using only Next.js-traced
+files in an isolated temporary directory, rather than the full node_modules.
 
 With a running app and seeded database:
 

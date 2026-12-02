@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { authenticated, ApiError, errorResponse } from "@/lib/api";
-import { ImportError, parseImport } from "@/lib/import/parse";
-import { MAX_IMPORT_BYTES } from "@/lib/import/validation";
+import { ImportError, MAX_IMPORT_BYTES } from "@/lib/import/validation";
 
 export const runtime = "nodejs";
 
@@ -15,6 +14,8 @@ export async function POST(request: Request) {
     const file = form.get("file");
     if (!(file instanceof File)) throw new ApiError(400, "INVALID_FILE", "Choose a file to import.");
     if (file.size > MAX_IMPORT_BYTES) throw new ApiError(413, "TOO_LARGE", "Choose a file smaller than 2 MB.");
+    // Keep serverless parser initialization inside the normal error boundary.
+    const { parseImport } = await import("@/lib/import/parse");
     const parsed = await parseImport(file);
     const { data, error } = await supabase.from("documents").insert({ ...parsed, owner_id: user.id }).select("id").single();
     if (error) throw new ApiError(503, "IMPORT_FAILED", "Couldn't save your imported document. Please try again.");

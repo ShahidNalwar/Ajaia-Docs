@@ -13,7 +13,7 @@ export function errorResponse(error: unknown) {
   if (error instanceof ApiError) return NextResponse.json({ error: { code: error.code, message: error.message } }, { status: error.status });
   if (error instanceof z.ZodError) return NextResponse.json({ error: { code: "VALIDATION_ERROR", message: error.issues[0]?.message || "Check your input." } }, { status: 400 });
   if (error instanceof SyntaxError) return NextResponse.json({ error: { code: "INVALID_JSON", message: "Request body must be valid JSON." } }, { status: 400 });
-  console.error("API request failed:", error instanceof Error ? error.name : "Unknown error");
+  console.error("API request failed:", error instanceof Error ? { name: error.name, message: error.message } : "Unknown error");
   return NextResponse.json({ error: { code: "INTERNAL_ERROR", message: "Something went wrong. Please try again." } }, { status: 500 });
 }
 

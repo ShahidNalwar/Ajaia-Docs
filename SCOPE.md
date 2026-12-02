@@ -10,6 +10,7 @@ still depends on external GitHub/Vercel access.
 - Display name: **Ajaia Docs** in the UI header, page titles, README, and documentation.
 - GitHub repository, package, and Vercel project slug: `ajaia-docs`.
 - Preferred production URL: `https://ajaia-docs.vercel.app`, subject to availability.
+- Assigned live URL: `https://ajaia-docs-black-two.vercel.app/`.
 
 ## Must-have
 - Next.js 15 App Router, strict TypeScript, Tailwind/shadcn UI, Tiptap JSON, Supabase Auth/Postgres/RLS, Vercel Hobby.
@@ -51,5 +52,6 @@ External setup or unavailable credentials must be reported, never marked verifie
 - Required product implementation is complete and locally verified, including
   real Supabase RLS/API checks, all three import formats, and cross-account UI.
 - Typecheck/lint/tests/build pass; documentation and CI workflows are included.
-- Production deployment/incognito verification and the author's video URL remain
-  external delivery gates, not completed claims.
+- Live auth/editing/sharing verified; serverless import compatibility repair and
+  final live retest are in progress. Hosted CI/incognito confirmation and the
+  author's video URL remain delivery gates, not completed claims.

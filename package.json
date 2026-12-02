@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "seed": "tsx --env-file=.env.local scripts/seed.ts",
-    "verify:access": "tsx --env-file=.env.local scripts/verify-access.ts"
+    "verify:access": "tsx --env-file=.env.local scripts/verify-access.ts",
+    "verify:bundle": "tsx scripts/verify-bundle.ts"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.1",
@@ -25,7 +26,7 @@
     "@tiptap/starter-kit": "^3.35.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "isomorphic-dompurify": "^3.19.0",
+    "isomorphic-dompurify": "2.26.0",
     "lucide-react": "^1.85.0",
     "mammoth": "^1.13.0",
     "marked": "^18.4.0",
