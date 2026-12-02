@@ -10,9 +10,9 @@
 - In-app browser: `/login` rendered, accessible inputs/demo buttons were present,
   and page title was “Sign in · Ajaia Docs”. Screenshot inspected.
 - Invalid credentials produced the expected friendly sign-in error.
-- Login Lighthouse re-audit: accessibility 100, best practices 100, SEO 100.
-  Follow-up dashboard/editor audits caught lower-contrast footer/decorative/toast
-  text, which was darkened; final re-audit follows the last build.
+- Final local production Lighthouse audits of login, dashboard, and editor:
+  accessibility 100, best practices 100, SEO 100, no reported failures.
+  These are local page audits, not a production performance benchmark.
 - Both configured demo password variables match the documented default.
 - Supabase Auth admin preflight succeeded; the seed failure is table privileges,
   not an invalid Auth admin key.
@@ -32,13 +32,21 @@
 - Browser: Markdown file-picker upload preserved headings/lists/marks and
   removed the embedded script; owner collaborator removal and delete dialogs
   worked. Browser-created verification documents were removed; seeds preserved.
+- Browser: simulated a failed PATCH, retained the renamed draft, restored the
+  network, clicked Error — retry, and confirmed the new title persisted through
+  the read API. Removed that temporary retry-test document afterward.
 - `/api/health` returned 200 with `{"status":"ok"}`.
+- After the final build, `npm start` and the complete RLS/API/all-format import
+  integration suite passed again against the production server locally.
 - Git remote configured as `https://github.com/ShahidNalwar/Ajaia-Docs.git`.
 
 ## External delivery / not yet verified
 - Production deployment URL and CI run are not yet confirmed.
 - Fresh incognito cross-account reviewer flow not yet confirmed.
 - Video URL awaits the author's recording.
+- Public signup with a real email address was not tested: Supabase rejected the
+  reserved synthetic `.demo` and `example.com` addresses used for the check.
+  Admin-seeded demo accounts and their real login sessions are verified.
 
 ## Manual acceptance checklist
 - [x] Local `/api/health` returns 200 and `{"status":"ok"}`.

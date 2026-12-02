@@ -48,6 +48,8 @@ is a final ready-to-review submission.
 - Changing a share role requires removal and re-invitation.
 - No password recovery, production rate limiting, email invitations, or audit UI.
 - Automated Playwright coverage was cut to preserve the reduced timebox.
+- Real-address signup acceptance was not manually verified; Supabase rejected
+  reserved synthetic test domains. Use the verified seeded accounts to review.
 
 ## With another 2–4 hours
 

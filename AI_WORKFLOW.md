@@ -46,6 +46,8 @@ file-picker import, sharing, both recipient roles, removal, and delete dialogs.
 It caught a stale prefetched auth redirect; fresh auth/dashboard navigation
 fixed it and the demo transitions were rerun successfully. Accessibility audits
 also caught contrast issues that were corrected.
+A simulated PATCH failure verified that retry preserved and saved the in-memory
+draft after the connection was restored.
 `scripts/verify-access.ts` exercises direct RLS and API denials when credentials
 and migration grants are working; its direct RLS/API and all-format import
 checks passed. It does not use a privileged client to prove ordinary user access.
