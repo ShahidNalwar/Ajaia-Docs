@@ -2,6 +2,11 @@
 
 Budget: four hours. Optimize for a coherent deployed slice, not feature count.
 
+## Product identity
+- Display name: **Ajaia Docs** in the UI header, page titles, README, and documentation.
+- GitHub repository, package, and Vercel project slug: `ajaia-docs`.
+- Preferred production URL: `https://ajaia-docs.vercel.app`, subject to availability.
+
 ## Must-have
 - Next.js 15 App Router, strict TypeScript, Tailwind/shadcn UI, Tiptap JSON, Supabase Auth/Postgres/RLS, Vercel Hobby.
 - Email/password login, signup, and Alice/Bob/Carol demo login buttons.
