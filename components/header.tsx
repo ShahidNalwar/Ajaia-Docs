@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { LogOut } from "lucide-react";
 import { toast } from "sonner";
 import { Brand } from "./brand";
@@ -8,12 +7,10 @@ import { Button } from "./ui/button";
 import { createClient } from "@/lib/supabase/client";
 
 export function Header({ name }: { name: string }) {
-  const router = useRouter();
   async function signOut() {
     const { error } = await createClient().auth.signOut();
     if (error) { toast.error("Couldn't sign out. Please try again."); return; }
-    router.push("/login");
-    router.refresh();
+    window.location.assign("/login");
   }
   return <header className="border-b border-stone-200 bg-white">
     <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5 sm:px-8">

@@ -2,7 +2,8 @@
 
 @theme inline {
   --font-sans: Arial, Helvetica, sans-serif;
-  --color-stone-400: #78716c;
+  --color-stone-400: #68625e;
+  --color-stone-500: #68625e;
 }
 
 :root { color-scheme: light; }
@@ -30,4 +31,6 @@ input, select { outline-color: #0f766e; }
 .toolbar-button:hover { background: #f0f2ed; }
 .toolbar-button:focus-visible { outline: 2px solid #0f766e; }
 .toolbar-button:disabled { opacity: .35; cursor: default; }
+[data-sonner-toast][data-type="success"] { color: #166534 !important; }
+[data-sonner-toast][data-type="error"] { color: #991b1b !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

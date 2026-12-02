@@ -42,7 +42,7 @@ export function Dashboard({ documents, name, importAction }: { documents: Dashbo
     <section className="my-9 flex items-center gap-4 rounded-xl border border-teal-900/10 bg-[#eaf1e9] px-5 py-5 sm:px-7">
       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-teal-900/10 bg-white/60 text-teal-800"><FileText size={22} strokeWidth={1.5} /></div>
       <div><h2 className="text-sm font-medium">Room for your next big idea.</h2><p className="mt-1 text-xs leading-5 text-stone-500">Write freely. Save automatically. Share thoughtfully.</p></div>
-      <span className="ml-auto hidden font-serif text-3xl italic text-teal-800/40 sm:block">Make a little progress.</span>
+      <span className="ml-auto hidden font-serif text-3xl italic text-teal-800/80 sm:block">Make a little progress.</span>
     </section>
     <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-stone-200">
       <div role="tablist" aria-label="Document ownership" className="flex gap-6" onKeyDown={(event) => {

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
 import { ArrowRight, FileText, ShieldCheck, Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -9,7 +8,6 @@ import { Brand } from "@/components/brand";
 import { authSchema } from "@/lib/schemas";
 
 export function LoginForm() {
-  const router = useRouter();
   const [signup, setSignup] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -25,8 +23,8 @@ export function LoginForm() {
         : await client.auth.signInWithPassword(parsed.data);
       if (result.error) { setError(create ? "Couldn't create an account. Try another email or sign in." : "Couldn't sign in. Check your email and password."); return; }
       if (!result.data.session) { setError("Check your email to confirm your account, then sign in."); return; }
-      router.push("/");
-      router.refresh();
+      // A full navigation avoids reusing a prefetched unauthenticated redirect.
+      window.location.assign("/");
     } catch { setError("Couldn't connect. Please try again."); }
     finally { setBusy(false); }
   }

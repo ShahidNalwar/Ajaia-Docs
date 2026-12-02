@@ -86,14 +86,15 @@ export function DocumentEditor({ document, role, ownerName, shareAction }: {
     return () => { window.removeEventListener("beforeunload", beforeUnload); if (timer.current) clearTimeout(timer.current); };
   }, []);
   async function goBack(event: React.MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault();
     if (revision.current !== savedRevision.current) {
-      event.preventDefault();
       if (inFlight.current) {
         try { await inFlight.current; } catch { /* The save handler displays the error. */ }
       }
       await save();
-      if (savedRevision.current === revision.current) window.location.assign("/");
     }
+    // Fetch a fresh dashboard after document edits instead of its prefetched copy.
+    if (savedRevision.current === revision.current) window.location.assign("/");
   }
   return <div className="min-h-dvh bg-[#eef0ec]">
     <header className="bg-white">
