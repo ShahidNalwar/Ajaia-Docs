@@ -49,6 +49,8 @@ expanded DOCX size (20 MB) and entry count. All resulting HTML passes through a
 tag/attribute allowlist in DOMPurify, then `generateJSON` with the editor's
 extensions. Unsupported images/layouts are discarded; empty/corrupt/oversize
 results are rejected. Files are not stored, and the result becomes an owned doc.
+The DOM wrapper is pinned for CommonJS-compatible serverless initialization;
+CI loads the traced route and sanitizer without the full dependency tree.
 
 ## Boundaries and tradeoffs
 

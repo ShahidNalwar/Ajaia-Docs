@@ -3,6 +3,8 @@
 ## Access
 
 - Source: <https://github.com/ShahidNalwar/Ajaia-Docs>
+- Source repository is currently private: invite reviewers or make it public
+  before handoff. The deployed application itself is publicly accessible.
 - Live URL: <https://ajaia-docs-black-two.vercel.app/>
 - Video: see `WALKTHROUGH_VIDEO.txt` (author recording pending).
 - Demo accounts: `alice@ajaia.demo`, `bob@ajaia.demo`, `carol@ajaia.demo`.
@@ -34,11 +36,12 @@ permission/import/content tests; responsive states; setup and architecture docs;
 quality/health workflows and a repeatable RLS/API verification script.
 
 **Implementation is not the same as end-to-end verification.** Local results
-and remaining checks are in `VERIFICATION.md`. Local Supabase/RLS/API and
-cross-account browser flows pass. Live auth, editor persistence, and sharing
-pass. Live import is being repaired after a serverless initialization failure;
-its retest, green hosted CI, and the video must be completed before this
-is a final ready-to-review submission.
+and remaining checks are in `VERIFICATION.md`. Local and live Supabase/RLS/API,
+all-format import, and cross-account browser flows pass. The initial serverless
+import failure was repaired and retested on Vercel. Hosted CI is green for the
+verified code commit. The author still needs to attach the walkthrough video
+and perform a final literal incognito-window check. The scheduled health check
+has its production URL configured and a successful manual run.
 
 ## Intentionally incomplete
 

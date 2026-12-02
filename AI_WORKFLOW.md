@@ -33,6 +33,11 @@ not a claim that generated code was accepted without review.
   testing text imports or pretending DOCX conversion was proven by installation.
 - Pinned Supabase versions compatible with the local Node version; applied a
   compatible patched PostCSS override after an audit found advisories.
+- Live testing caught an import startup failure that local unit/full-install
+  tests missed. Kept the locked sanitizer stack but pinned its wrapper to a
+  CommonJS-compatible release, moved initialization inside the API error
+  boundary, and added an isolated traced-route/sanitizer check to CI.
+  The deployed retest passed text/Markdown/DOCX imports and rejection cases.
 - Kept role changes as explicit remove/reinvite instead of expanding database
   update privileges for an optional convenience.
 
@@ -56,3 +61,8 @@ checks passed. It does not use a privileged client to prove ordinary user access
 Deployment, incognito review, or cross-account behavior must not be described
 as verified until executed. The AI did not record the walkthrough; the user
 must supply its URL in `WALKTHROUGH_VIDEO.txt`.
+
+Final evidence: the real Vercel URL passed live auth/editing/sharing and the
+RLS/API/all-format import suite; hosted CI passed on Linux/Node 22. The browser
+started without a production app session or Vercel login. It was not a literal
+incognito window; that final check and the video remain with the author.

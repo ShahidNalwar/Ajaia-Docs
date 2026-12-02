@@ -52,6 +52,6 @@ External setup or unavailable credentials must be reported, never marked verifie
 - Required product implementation is complete and locally verified, including
   real Supabase RLS/API checks, all three import formats, and cross-account UI.
 - Typecheck/lint/tests/build pass; documentation and CI workflows are included.
-- Live auth/editing/sharing verified; serverless import compatibility repair and
-  final live retest are in progress. Hosted CI/incognito confirmation and the
-  author's video URL remain delivery gates, not completed claims.
+- Live auth/editing/sharing and all three import formats verified; serverless
+  compatibility fix deployed and live integration retest passed. Hosted CI is
+  green. Author's literal incognito confirmation and video URL remain.

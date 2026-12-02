@@ -40,17 +40,36 @@
   integration suite passed again against the production server locally.
 - Git remote configured as `https://github.com/ShahidNalwar/Ajaia-Docs.git`.
 
-## External delivery / not yet verified
+## Live deployment verification
 - Live URL: https://ajaia-docs-black-two.vercel.app/
 - Live health returns 200; anonymous access reaches login without Vercel auth.
 - Live browser: Alice login, create/rename/bold shortcut/save/refresh, owner email
   sharing to Bob, signout, Bob login, Shared with me, read-only content/title
   and shared-owner banner passed. The temporary document and shares were removed.
-- Live API: RLS/permission checks passed; imports returned a framework HTML 500
-  before the handler. DOM wrapper compatibility fix and lazy initialization
-  are in progress; all-format live retest is required before final submission.
-- Hosted CI run and literal incognito-window check remain unconfirmed.
+- Live import initially returned a framework HTML 500 before the handler.
+  Pinned the DOMPurify wrapper to a CommonJS-compatible version and moved parser
+  initialization inside the handler. Vercel deployment of commit `479904b`
+  completed successfully.
+- Re-ran the complete integration suite against the live URL: RLS, API denials,
+  persisted .txt/.md/.docx imports, invalid/corrupt/oversize files, and access
+  revocation all pass.
+- Live file-picker Markdown upload passed, preserving H1/H2/H3, both lists, and
+  bold/italic/underline while removing the script. Test document removed.
+- Hosted CI for `479904b` succeeded, including the isolated route/sanitizer
+  bundle check on Linux/Node 22:
+  https://github.com/ShahidNalwar/Ajaia-Docs/actions/runs/46802581616
+- Configured the non-secret GitHub repository variable `APP_URL` with the live
+  origin and dispatched the health workflow; it succeeded:
+  https://github.com/ShahidNalwar/Ajaia-Docs/actions/runs/46803193324
+- Live dashboard Lighthouse: accessibility 100, best practices 100, SEO 100,
+  with no reported failures (not a performance benchmark).
+- Browser verification began from a fresh anonymous production-origin session
+  and required no Vercel account. A literal incognito-window check is still an
+  author's final checklist item, not something the browser tools performed.
+
+## Remaining author handoff
 - Video URL awaits the author's recording.
+- Source repository is private; invite reviewers or change its visibility.
 - Public signup with a real email address was not tested: Supabase rejected the
   reserved synthetic `.demo` and `example.com` addresses used for the check.
   Admin-seeded demo accounts and their real login sessions are verified.
@@ -66,4 +85,6 @@
 - [x] Owner removes access; revoked user gets zero rows (integration).
 - [x] Unshared user receives zero rows directly from Supabase.
 - [ ] Production works without Vercel authentication in incognito.
-- [ ] CI is green; deployment URL and video URL are recorded.
+- [x] Hosted CI is green and the verified deployment URL is recorded.
+- [x] Keep-alive production URL is configured and its workflow passes.
+- [ ] Author records video and adds its URL to WALKTHROUGH_VIDEO.txt.
