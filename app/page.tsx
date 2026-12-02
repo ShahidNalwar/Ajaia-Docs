@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { Header } from "@/components/header";
 import { Dashboard } from "@/components/dashboard/dashboard";
 import type { DashboardDocument } from "@/lib/types";
+import { ImportDialog } from "@/components/dashboard/import-dialog";
 
 export default async function Home() {
   const supabase = await createClient();
@@ -20,5 +21,5 @@ export default async function Home() {
     owner_name: profiles?.find((profile) => profile.id === doc.owner_id)?.display_name || "A collaborator",
   }));
   const name = user.user_metadata.display_name || user.email?.split("@")[0] || "Writer";
-  return <><Header name={name} /><Dashboard name={name} documents={documents} /></>;
+  return <><Header name={name} /><Dashboard name={name} documents={documents} importAction={<ImportDialog />} /></>;
 }
