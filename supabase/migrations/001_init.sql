@@ -135,4 +135,7 @@ with check (public.is_doc_owner(document_id));
 create policy shares_delete on public.document_shares for delete to authenticated
 using (public.is_doc_owner(document_id));
 
+-- Newer Supabase projects may not grant default table privileges.
+grant all on public.profiles, public.documents, public.document_shares to service_role;
+
 commit;

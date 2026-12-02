@@ -2,6 +2,10 @@
 
 Budget: four hours. Optimize for a coherent deployed slice, not feature count.
 
+Revised execution constraint: user reported 150 minutes remaining at the start of Phase 1.
+Preserve required flows; cut optional Markdown export and Playwright. Live verification
+still depends on external GitHub/Vercel access.
+
 ## Product identity
 - Display name: **Ajaia Docs** in the UI header, page titles, README, and documentation.
 - GitHub repository, package, and Vercel project slug: `ajaia-docs`.
