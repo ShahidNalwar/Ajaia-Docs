@@ -39,7 +39,7 @@ export function ImportDialog() {
         <label htmlFor="import-file" className="block rounded-xl border-2 border-dashed border-stone-200 bg-stone-50 px-5 py-8 text-center"><FileUp size={28} className="mx-auto mb-3 text-teal-800" /><span className="block text-sm font-medium">Choose a file from your device</span><input id="import-file" type="file" accept={IMPORT_ACCEPT} disabled={busy} className="mt-4 w-full text-xs text-stone-500 file:mr-3 file:rounded-md file:border file:border-stone-300 file:bg-white file:px-3 file:py-2 file:text-xs" onChange={(event) => { setError(""); const selected = event.target.files?.[0] || null; setFile(selected); if (selected) { const result = importFileSchema.safeParse(selected); if (!result.success) setError(result.error.issues[0].message); } }} /></label>
         <p className="mt-3 text-xs leading-5 text-stone-400">Headings, lists, and basic formatting come along. Images, tables, and complex layouts don&apos;t. Your original file stays unchanged.</p>
         {error && <p role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-xs leading-5 text-red-700">{error}</p>}
-        <Button type="submit" disabled={busy || !file || !!error} className="mt-5 w-full">{busy ? "Importing…" : "Import document"}</Button>
+        <Button type="submit" disabled={busy || !file || !importFileSchema.safeParse(file).success} className="mt-5 w-full">{busy ? "Importing…" : "Import document"}</Button>
       </form>
     </DialogContent>
   </Dialog>;

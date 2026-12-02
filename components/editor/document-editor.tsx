@@ -27,6 +27,7 @@ export function DocumentEditor({ document, role, ownerName, shareAction }: {
   const revision = useRef(0);
   const savedRevision = useRef(0);
   const saving = useRef(false);
+  const inFlight = useRef<Promise<unknown> | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const saveRef = useRef<() => Promise<void>>(async () => {});
 
@@ -60,7 +61,8 @@ export function DocumentEditor({ document, role, ownerName, shareAction }: {
     const snapshot = revision.current;
     setStatus("saving");
     try {
-      await api(`/api/documents/${document.id}`, jsonOptions("PATCH", { ...latest.current, title: parsedTitle.data }));
+      inFlight.current = api(`/api/documents/${document.id}`, jsonOptions("PATCH", { ...latest.current, title: parsedTitle.data }));
+      await inFlight.current;
       savedRevision.current = snapshot;
       if (snapshot === revision.current) setStatus("saved");
       else {
@@ -72,9 +74,10 @@ export function DocumentEditor({ document, role, ownerName, shareAction }: {
     } catch (error) {
       setSaveError(error instanceof Error ? error.message : "Couldn't save. Please retry.");
       setStatus("error");
-    } finally { saving.current = false; }
+    } finally { saving.current = false; inFlight.current = null; }
   }, [document.id, editable]);
   useEffect(() => { saveRef.current = save; }, [save]);
+  useEffect(() => { window.document.title = `${title || "Untitled document"} · Ajaia Docs`; }, [title]);
   useEffect(() => {
     function beforeUnload(event: BeforeUnloadEvent) {
       if (revision.current !== savedRevision.current) { event.preventDefault(); }
@@ -85,6 +88,9 @@ export function DocumentEditor({ document, role, ownerName, shareAction }: {
   async function goBack(event: React.MouseEvent<HTMLAnchorElement>) {
     if (revision.current !== savedRevision.current) {
       event.preventDefault();
+      if (inFlight.current) {
+        try { await inFlight.current; } catch { /* The save handler displays the error. */ }
+      }
       await save();
       if (savedRevision.current === revision.current) window.location.assign("/");
     }

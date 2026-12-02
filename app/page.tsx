@@ -20,6 +20,7 @@ export default async function Home() {
     role: doc.owner_id === user.id ? "owner" : shares?.find((share) => share.document_id === doc.id)?.role || "viewer",
     owner_name: profiles?.find((profile) => profile.id === doc.owner_id)?.display_name || "A collaborator",
   }));
-  const name = user.user_metadata.display_name || user.email?.split("@")[0] || "Writer";
+  const name = typeof user.user_metadata.display_name === "string" && user.user_metadata.display_name.trim()
+    ? user.user_metadata.display_name : user.email?.split("@")[0] || "Writer";
   return <><Header name={name} /><Dashboard name={name} documents={documents} importAction={<ImportDialog />} /></>;
 }

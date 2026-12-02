@@ -1,12 +1,15 @@
 import { createClient } from "@supabase/supabase-js";
+import type { Database } from "../lib/supabase/database.types";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const password = process.env.DEMO_PASSWORD || "AjaiaDemo2026!";
 if (!url || !key) throw new Error("Configure Supabase URL and service role key in .env.local.");
-const admin = createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } });
+const admin = createClient<Database>(url, key, { auth: { autoRefreshToken: false, persistSession: false } });
 
 async function seed() {
+  const { error: adminError } = await admin.auth.admin.listUsers({ page: 1, perPage: 1 });
+  if (adminError) throw new Error("The server key cannot access Supabase Auth admin. Use the service_role key, not the publishable/anon key.");
   const ids: Record<string, string> = {};
   for (const name of ["Alice", "Bob", "Carol"]) {
     const email = `${name.toLowerCase()}@ajaia.demo`;

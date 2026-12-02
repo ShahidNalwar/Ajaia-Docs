@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { contentValidationError } from "@/lib/content";
 
 export const authSchema = z.object({
   email: z.string().trim().email("Enter a valid email address.").max(254),
@@ -9,7 +10,10 @@ export const titleSchema = z.string().trim().min(1, "Give your document a title.
 export const contentSchema = z.object({
   type: z.literal("doc"),
   content: z.array(z.record(z.string(), z.unknown())).optional(),
-}).strict();
+}).strict().superRefine((value, ctx) => {
+  const message = contentValidationError(value);
+  if (message) ctx.addIssue({ code: "custom", message });
+});
 export const createDocumentSchema = z.object({ title: titleSchema.default("Untitled document") }).strict();
 export const updateDocumentSchema = z.object({ title: titleSchema.optional(), content: contentSchema.optional() }).strict()
   .refine((data) => data.title !== undefined || data.content !== undefined, "No changes supplied.");

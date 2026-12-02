@@ -18,8 +18,23 @@ export function errorResponse(error: unknown) {
 }
 
 export async function jsonBody(request: Request) {
-  const text = await request.text();
-  if (new TextEncoder().encode(text).byteLength > 1_000_000) throw new ApiError(413, "TOO_LARGE", "This document is too large to save (maximum 1 MB).");
+  const tooLarge = () => new ApiError(413, "TOO_LARGE", "This document is too large to save (maximum 1 MB).");
+  if (Number(request.headers.get("content-length")) > 1_000_000) throw tooLarge();
+  const reader = request.body?.getReader();
+  if (!reader) throw new SyntaxError("Missing body");
+  const decoder = new TextDecoder();
+  let text = "";
+  let bytes = 0;
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      bytes += value.byteLength;
+      if (bytes > 1_000_000) { await reader.cancel(); throw tooLarge(); }
+      text += decoder.decode(value, { stream: true });
+    }
+    text += decoder.decode();
+  } finally { reader.releaseLock(); }
   return JSON.parse(text) as unknown;
 }
 

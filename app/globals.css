@@ -2,6 +2,7 @@
 
 @theme inline {
   --font-sans: Arial, Helvetica, sans-serif;
+  --color-stone-400: #78716c;
 }
 
 :root { color-scheme: light; }

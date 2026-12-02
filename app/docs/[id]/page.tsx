@@ -14,5 +14,5 @@ export default async function DocumentPage({ params }: { params: Promise<{ id: s
     throw error;
   });
   const { data: owner } = await access.supabase.from("profiles").select("display_name").eq("id", access.document.owner_id).maybeSingle();
-  return <DocumentEditor document={access.document as DocumentRecord} role={access.role!} ownerName={owner?.display_name || "A collaborator"} shareAction={access.role === "owner" ? <ShareDialog documentId={id} /> : undefined} />;
+  return <DocumentEditor key={id} document={access.document as DocumentRecord} role={access.role!} ownerName={owner?.display_name || "A collaborator"} shareAction={access.role === "owner" ? <ShareDialog documentId={id} /> : undefined} />;
 }

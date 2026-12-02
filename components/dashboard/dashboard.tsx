@@ -45,8 +45,15 @@ export function Dashboard({ documents, name, importAction }: { documents: Dashbo
       <span className="ml-auto hidden font-serif text-3xl italic text-teal-800/40 sm:block">Make a little progress.</span>
     </section>
     <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-stone-200">
-      <div role="tablist" aria-label="Document ownership" className="flex gap-6">
-        {([{ key: "owned", label: "Owned by me", count: owned.length, Icon: LayoutGrid }, { key: "shared", label: "Shared with me", count: shared.length, Icon: Users }] as const).map(({ key, label, count, Icon }) => <button key={key} id={`tab-${key}`} role="tab" aria-selected={tab === key} aria-controls="document-panel" onClick={() => setTab(key)} className={cn("flex items-center gap-2 border-b-2 px-0 pb-4 pt-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-teal-700", tab === key ? "border-teal-800 font-medium text-teal-800" : "border-transparent text-stone-500 hover:text-stone-800")}><Icon size={15} />{label}<span className={cn("rounded px-1.5 py-0.5 text-[10px]", tab === key ? "bg-teal-100" : "bg-stone-100")}>{count}</span></button>)}
+      <div role="tablist" aria-label="Document ownership" className="flex gap-6" onKeyDown={(event) => {
+        if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+          event.preventDefault();
+          const next = event.key === "Home" ? "owned" : event.key === "End" ? "shared" : tab === "owned" ? "shared" : "owned";
+          setTab(next);
+          window.document.getElementById(`tab-${next}`)?.focus();
+        }
+      }}>
+        {([{ key: "owned", label: "Owned by me", count: owned.length, Icon: LayoutGrid }, { key: "shared", label: "Shared with me", count: shared.length, Icon: Users }] as const).map(({ key, label, count, Icon }) => <button key={key} id={`tab-${key}`} role="tab" tabIndex={tab === key ? 0 : -1} aria-selected={tab === key} aria-controls="document-panel" onClick={() => setTab(key)} className={cn("flex items-center gap-2 border-b-2 px-0 pb-4 pt-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-teal-700", tab === key ? "border-teal-800 font-medium text-teal-800" : "border-transparent text-stone-500 hover:text-stone-800")}><Icon size={15} />{label}<span className={cn("rounded px-1.5 py-0.5 text-[10px]", tab === key ? "bg-teal-100" : "bg-stone-100")}>{count}</span></button>)}
       </div>
       <div className="relative mb-3"><Search size={15} className="absolute left-3 top-2.5 text-stone-400" /><input aria-label="Search documents by title" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a document…" className="h-9 w-full rounded-lg border border-stone-200 bg-white pl-9 pr-3 text-xs sm:w-56" /></div>
     </div>
@@ -58,7 +65,7 @@ export function Dashboard({ documents, name, importAction }: { documents: Dashbo
             <span className={cn("rounded-full border px-2 py-0.5 text-[10px] font-medium", doc.role === "owner" ? "border-stone-200 text-stone-500" : doc.role === "editor" ? "border-teal-200 bg-teal-50 text-teal-800" : "border-amber-200 bg-amber-50 text-amber-800")}>{doc.role === "owner" ? "Owner" : doc.role === "editor" ? "Editor" : "Viewer"}</span>
           </div>
           <h3 className="truncate pr-4 text-base font-semibold tracking-tight">{doc.title}</h3>
-          <p className="mt-1.5 truncate text-xs text-stone-400">{doc.role === "owner" ? "Your private writing space" : `Shared by ${doc.owner_name}`}</p>
+          <p className="mt-1.5 truncate text-xs text-stone-400">{doc.role === "owner" ? "Owned by you" : `Shared by ${doc.owner_name}`}</p>
           <div className="mt-6 flex items-center justify-between border-t border-stone-100 pt-4"><span className="flex items-center gap-1.5 text-[11px] text-stone-400"><Clock3 size={12} />{new Date(doc.updated_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span><ArrowUpRight size={16} className="text-stone-300 group-hover:text-teal-800" /></div>
         </Link>
         {doc.role === "owner" && <button aria-label={`Delete ${doc.title}`} onClick={() => setDeleting(doc)} className="absolute right-4 top-[105px] rounded p-1 text-stone-400 opacity-100 hover:bg-red-50 hover:text-red-700 sm:opacity-0 sm:focus:opacity-100 sm:group-hover:opacity-100"><Trash2 size={14} /></button>}

@@ -5,6 +5,7 @@ import { marked } from "marked";
 import type { JSONContent } from "@tiptap/react";
 import { documentExtensions } from "@/lib/editor-extensions";
 import { importFileSchema, titleFromFilename } from "./validation";
+import { contentValidationError } from "@/lib/content";
 
 export class ImportError extends Error {}
 
@@ -78,6 +79,7 @@ export async function parseImport(file: { name: string; type: string; size: numb
     return !!node.text?.trim() || !!node.content?.some(hasText);
   }
   if (!hasText(content)) throw new ImportError("No editable text was found. Image-only documents aren't supported.");
+  if (contentValidationError(content)) throw new ImportError("This file is too complex to import. Try a simpler document.");
   if (Buffer.byteLength(JSON.stringify(content)) > 900_000) throw new ImportError("The imported content is too large to edit. Try a smaller file.");
   return { title: titleFromFilename(file.name), content };
 }

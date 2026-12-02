@@ -1,8 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { parseImport, sanitizeImportedHtml } from "@/lib/import/parse";
 import { MAX_IMPORT_BYTES, importFileSchema, titleFromFilename } from "@/lib/import/validation";
+import { makeDocxFixture } from "./helpers/docx";
 
 describe("file imports", () => {
+  it("converts an actual DOCX ZIP, preserving headings and bold", async () => {
+    const result = await parseImport(new File([makeDocxFixture()], "word.docx", { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }));
+    expect(result.content.content?.[0].type).toBe("heading");
+    expect(result.content.content?.[0].attrs?.level).toBe(1);
+    expect(result.content.content?.[1].content?.[0].marks).toEqual([{ type: "bold" }]);
+    expect(JSON.stringify(result.content)).toContain("Bold from Word");
+  });
   it("turns plain text into paragraphs and preserves literal HTML as text", async () => {
     const file = new File(["Hello <script>literal</script>\nsecond line\n\nAnother paragraph"], "notes.txt", { type: "text/plain" });
     const result = await parseImport(file);
