@@ -1,0 +1,20 @@
+name: Supabase health check
+
+on:
+  schedule:
+    - cron: "17 8 */2 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    if: ${{ vars.APP_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Request the deployed database health endpoint
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+        run: curl --fail --silent --show-error --retry 2 --max-time 30 "${APP_URL%/}/api/health"

@@ -1,0 +1,8 @@
+Ajaia Docs walkthrough
+Status: pending recording by the author.
+Video URL: NOT YET PROVIDED
+
+Suggested recording: demo login as Alice; create and format a document;
+wait for Saved and reopen it; import a Markdown or DOCX file; share with
+Bob as viewer; sign out and sign in as Bob; open Shared with me and
+show read-only mode. Mention the seeded editor/viewer examples.

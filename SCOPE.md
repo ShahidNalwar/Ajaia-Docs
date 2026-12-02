@@ -46,3 +46,10 @@ still depends on external GitHub/Vercel access.
 
 Each phase ends with available checks, a Conventional Commit, and done/next/risks.
 External setup or unavailable credentials must be reported, never marked verified.
+
+## Current delivery state
+- Required product implementation is complete and locally verified, including
+  real Supabase RLS/API checks, all three import formats, and cross-account UI.
+- Typecheck/lint/tests/build pass; documentation and CI workflows are included.
+- Production deployment/incognito verification and the author's video URL remain
+  external delivery gates, not completed claims.
