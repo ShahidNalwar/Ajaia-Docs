@@ -149,10 +149,50 @@ See `VERIFICATION.md` for actual results and remaining checks.
 Public `NEXT_PUBLIC_*` variables are embedded at build time. Redeploy after
 changing them. The service-role key must never have a `NEXT_PUBLIC_` prefix.
 
-For the scheduled health check, add a GitHub Actions **repository variable**
-named `APP_URL` containing the actual production origin. The workflow requests
-`/api/health` approximately every two days. GitHub can delay/disable scheduled
-runs, and Supabase free-tier pause behavior is not guaranteed by this mechanism.
+## Supabase keep-alive — GitHub Actions
+
+The keep-alive job is already configured for this repository and a manual run
+has passed. No additional Supabase scheduled job, running local server, or paid
+cron service is required.
+
+- **Workflow:** `.github/workflows/keep-alive.yml`
+- **Actions name:** **Supabase health check**
+- **Schedule:** `17 8 */2 * *` — 08:17 UTC on alternate calendar days
+  (approximately every two days, not an exact 48-hour interval).
+- **Production URL:** `https://ajaia-docs-black-two.vercel.app`
+- **Behavior:** requests `/api/health`, which performs a real Postgres query.
+  A healthy response is HTTP 200 with `{"status":"ok"}`; database failures return
+  HTTP 503 and fail the workflow.
+
+### Configure it for a fork or a different deployment
+
+1. Open the GitHub repository → **Settings → Secrets and variables → Actions**.
+2. Select **Variables** → **New repository variable**.
+3. Set **Name** to `APP_URL` and **Value** to your production origin, without
+   `/api/health`. For this deployment, use
+   `https://ajaia-docs-black-two.vercel.app`.
+4. Save the variable. If `APP_URL` is missing or empty, the job is skipped.
+5. Ensure GitHub Actions is enabled and the workflow exists on the default
+   branch. Enable workflows explicitly if GitHub disables them in a fork.
+
+`APP_URL` is a public URL, not a secret. Do not add the Supabase service-role key
+to this workflow; it remains exclusively in the application's server environment.
+
+### Run or inspect the job in the browser
+
+1. Open the repository → **Actions → Supabase health check**.
+2. Click **Run workflow**, select `main`, then click **Run workflow** again.
+3. Open the resulting run and confirm the health step finishes green.
+4. For a failure, open
+   <https://ajaia-docs-black-two.vercel.app/api/health> and check whether the
+   Supabase project is paused or the deployment's environment variables changed.
+
+**Limitations:** this reduces inactivity risk; it does not guarantee that
+Supabase will never pause a free project. GitHub can delay or disable scheduled
+runs, and Actions quotas or service outages can interrupt checks. If Supabase
+is already paused, restore it manually in the Supabase dashboard first, then
+rerun the workflow. Keep the production endpoint accessible without Vercel
+authentication.
 
 ## Troubleshooting
 
